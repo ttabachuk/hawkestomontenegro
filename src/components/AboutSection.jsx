@@ -11,7 +11,6 @@ export const AboutSection = () => {
         </h2>
         <div className="space-y-4">
           <p>
-            todo
           </p>
         </div>
       </div>

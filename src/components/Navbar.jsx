@@ -1,47 +1,62 @@
 import { cn } from "@/lib/utils";
 import { Menu, X } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import { Link, NavLink } from "react-router-dom";
 
 const navItems = [
-  { name: "home", href: "#hero" },
-  { name: "about", href: "#about" },
-  { name: "contact", href: "#contact" },
+  { name: "Home", href: "/" },
+  { name: "About", href: "/about" },
+  { name: "Our Beliefs", href: "/our-beliefs" },
+  { name: "Contact", href: "/contact" },
+  { name: "Give", href: "/give" },
 ];
+
 export const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
-  return (
-    <nav className={cn("fixed w-full z-40 transition-all duration-300 py-5 bg-background")}>
-      <div className="container flex items-center justify-between">
-        <a
-          className="text-xl font-bold text-primary flex items-center"
-          href="#hero"
-        >
-          <span className="relative z-10 text-foreground">hawks to montenegro</span>
-        </a>
+  const closeMenu = () => setIsMenuOpen(false);
 
-        {/* desktop nav */}
+  const linkClass = "text-foreground/80 hover:text-primary transition-colors duration-300";
+
+  return (
+    <nav className="fixed w-full z-40 transition-all duration-300 py-5 bg-background">
+      <div className="container flex items-center justify-between">
+
+        {/* Logo */}
+        <Link
+          to="/"
+          onClick={closeMenu}
+          className="text-xl font-bold text-primary flex items-center"
+        >
+          <span className="relative z-10 text-foreground">
+            Hawkes to Montenegro
+          </span>
+        </Link>
+
+        {/* Desktop navigation */}
         <div className="hidden md:flex space-x-8">
-          {navItems.map((item, key) => (
-            <a
-              key={key}
-              href={item.href}
-              className="text-foreground/80 hover:text-primary transition-colors duration-300"
+          {navItems.map((item) => (
+            <NavLink
+              key={item.href}
+              to={item.href}
+              className={linkClass}
             >
               {item.name}
-            </a>
+            </NavLink>
           ))}
         </div>
 
-        {/* mobile nav */}
+        {/* Mobile menu button */}
         <button
           onClick={() => setIsMenuOpen((prev) => !prev)}
           className="md:hidden p-2 text-foreground z-50"
           aria-label={isMenuOpen ? "Close Menu" : "Open Menu"}
+          aria-expanded={isMenuOpen}
         >
-          {" "}
           {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
         </button>
+
+        {/* Mobile navigation */}
         <div
           className={cn(
             "fixed inset-0 bg-background/95 backdrop-blur-md z-40 flex flex-col items-center justify-center",
@@ -52,15 +67,15 @@ export const Navbar = () => {
           )}
         >
           <div className="flex flex-col space-y-8 text-xl">
-            {navItems.map((item, key) => (
-              <a
-                key={key}
-                href={item.href}
-                className="text-foreground/80 hover:text-primary transition-colors duration-300"
-                onClick={() => setIsMenuOpen(false)}
+            {navItems.map((item) => (
+              <NavLink
+                key={item.href}
+                to={item.href}
+                className={linkClass}
+                onClick={closeMenu}
               >
                 {item.name}
-              </a>
+              </NavLink>
             ))}
           </div>
         </div>
@@ -68,3 +83,4 @@ export const Navbar = () => {
     </nav>
   );
 };
+

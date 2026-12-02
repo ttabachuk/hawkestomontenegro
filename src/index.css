@@ -53,23 +53,23 @@
 
 @layer base {
   :root {
-    --background: 44 100% 97%; /* cream, very pale */
-    --foreground: 265 25% 28%; /* soft lilac-navy, for readable text */
+    --background: 40 35% 96%; /* warm ivory */
+    --foreground: 145 18% 19%; /* deep earthy green */
 
-    --card: 167 32% 95%; /* pale mint */
+    --card: 42 22% 92%; /* soft warm cream */
 
-    --secondary: 44 100% 90%; /* pale yellow */
-    --secondary-foreground: 44 60% 22%; /* deep warm brown-yellow text */
+    --secondary: 40 30% 90%; /* muted beige */
+    --secondary-foreground: 30 20% 27%; /* warm taupe */
 
-    --primary: 222 65% 90%; /* paler periwinkle blue */
-    --primary-foreground: 222 35% 25%; /* deep periwinkle text */
+    --primary: 145 28% 29%; /* forest green */
+    --primary-foreground: 40 35% 96%; /* ivory text */
 
-    --accent: 265 38% 91%; /* paler lilac */
-    --accent-foreground: 265 35% 22%;
+    --accent: 105 15% 78%; /* muted sage */
+    --accent-foreground: 145 22% 23%; /* deep sage green */
 
-    --border: 167 22% 90%; /* soft, pale mint border */
+    --border: 38 16% 85%; /* soft stone beige */
   }
-  
+
   * {
     @apply border-border;
   }
