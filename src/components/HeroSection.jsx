@@ -7,7 +7,7 @@ export const HeroSection = () => {
       className="relative py-12 px-4 flex flex-col items-center justify-center bg-cover bg-center min-h-[70vh] lg:min-h-[80vh] text-secondary"
       style={{ backgroundImage: `url(${bg})` }}
     >
-      <div className="container max-w-4xl mx-auto text-center z-10 translate-y-32">
+      <div className="container max-w-4xl mx-auto text-center z-10 translate-y-22">
         <div className="space-y-6">
           <h1 className="text-2xl md:text-3xl font-bold tracking-tight">
             <span className="opacity-0 animate-fade-in-delay-1">
