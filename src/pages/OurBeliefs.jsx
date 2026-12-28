@@ -1,3 +1,5 @@
+import bg from "../../assets/nature-2.jpg";
+
 const beliefs = [
   {
     title: "The Bible",
@@ -43,26 +45,29 @@ const beliefs = [
 export const OurBeliefs = () => {
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <section className="container max-w-4xl mx-auto px-6 py-20 md:py-28">
+      {/* Photo with title */}
+      <div className="relative h-[50vh] lg:h-[60vh] flex items-center justify-center">
+        <img
+          src={bg}
+          alt="Montenegro nature"
+          className="absolute inset-0 h-full w-full object-cover"
+        />
+        <h1 className="relative text-2xl font-bold tracking-tight text-white drop-shadow-lg">
+          Our Beliefs
+        </h1>
+      </div>
 
-        <div className="text-center mb-16">
-
-          <h1 className="text-3xl md:text-4xl font-bold tracking-tight">
-            Our Beliefs
-          </h1>
-
-        </div>
-
+      <section className="container max-w-4xl mx-auto px-6 py-16 md:py-20">
         {/* Belief sections */}
         <div className="space-y-12 md:space-y-16">
           {beliefs.map((belief, index) => (
             <article key={belief.title}>
               <div className="flex items-center gap-4 mb-5">
-                <span className="text-sm text-primary/60 tracking-widest">
+                <span className="text-sm text-foreground tracking-widest">
                   {String(index + 1).padStart(2, "0")}
                 </span>
 
-                <h2 className="text-2xl font-semibold text-foreground">
+                <h2 className="text-base font-semibold text-foreground">
                   {belief.title}
                 </h2>
               </div>
@@ -71,7 +76,7 @@ export const OurBeliefs = () => {
                 {belief.paragraphs.map((paragraph, paragraphIndex) => (
                   <p
                     key={paragraphIndex}
-                    className="text-base md:text-lg leading-8 text-foreground/85"
+                    className="text-sm leading-8 text-foreground"
                   >
                     {paragraph}
                   </p>
@@ -84,9 +89,7 @@ export const OurBeliefs = () => {
             </article>
           ))}
         </div>
-
       </section>
     </div>
   );
 };
-

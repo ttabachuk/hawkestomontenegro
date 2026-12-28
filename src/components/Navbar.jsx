@@ -16,7 +16,7 @@ export const Navbar = () => {
 
   const closeMenu = () => setIsMenuOpen(false);
 
-  const linkClass = "text-foreground/80 hover:text-primary transition-colors duration-300";
+  const linkClass = "text-foreground hover:text-primary transition-colors duration-300";
 
   return (
     <nav className="fixed w-full z-40 transition-all duration-300 py-5 bg-background">
@@ -26,7 +26,7 @@ export const Navbar = () => {
         <Link
           to="/"
           onClick={closeMenu}
-          className="text-xl font-bold text-primary flex items-center"
+          className="text-lg font-bold text-primary flex items-center"
         >
           <span className="relative z-10 text-foreground">
             Hawkes to Montenegro
@@ -34,7 +34,7 @@ export const Navbar = () => {
         </Link>
 
         {/* Desktop navigation */}
-        <div className="hidden md:flex space-x-8">
+        <div className="text-sm hidden md:flex space-x-8">
           {navItems.map((item) => (
             <NavLink
               key={item.href}
